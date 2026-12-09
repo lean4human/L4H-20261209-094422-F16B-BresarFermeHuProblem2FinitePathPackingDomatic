@@ -24,6 +24,30 @@
           "value": "原题考察仅用 k + 1 种颜色时，足够长的有限路能否划分为 k 个广播支配部分，同时满足同色顶点的间距要求。"
         }
       },
+      "review": {
+        "boundary_cases": "The conditions include k=3 and n=2k. Each same-color separation test is strict and each broadcast distance test includes equality at the radius.",
+        "correspondence": {
+          "conclusion": "For every admissible pair there exists a packing k-domatic coloring of Pₙ with each color at most k+1, which is the positive statement χρ,k(Pₙ)≤k+1.",
+          "correspondence": "Reindex the path consecutively, encode the partition by a total class map, and apply palette monotonicity to replace the least-palette upper bound by a witness at palette k+1.",
+          "definitions": "Use the natural distance of indices on the finite path, positive colors from the allowed palette, strict separation of distinct equal-colored vertices, and one vertex partition whose fibers all dominate by closed broadcast radii.",
+          "hypotheses": "Take every integer k≥3 and n≥2k, including equality in either bound. These premises imply the positive class count and k≤n required by Definition 1.1.",
+          "reviewer": "site-review-dIxQdNHAupQPfwaYCcoJCFHJ2Bdz3ySW9AQWZKAGe18",
+          "scope": "The registered proposition is the finite-path upper bound in Problem 2. Theorem 3.5 gives a lower bound in its stated range, and the later TrureTuring declaration addresses the full Problem 2 by a counterexample.",
+          "source_statement": "Brešar, Ferme and Hu, Partitioning an S-packing coloring into broadcast dominating sets, arXiv:2610.03477v1, §5, Problem 2, printed and PDF p. 21. The underlying definitions are in §1, pp. 2–3 and the finite path is in §3.1, p. 8."
+        },
+        "dependencies": "The frozen Lean statement imports Mathlib.Data.Fin.Basic and Mathlib.Data.Nat.Dist. Its bodies use only bounded index types, natural distance and elementary logic.",
+        "domains": "Natural k and n cover all integer pairs satisfying the printed bounds. Fin n indexes the vertices, Fin k indexes the parts, and natural colors lie in the positive palette.",
+        "evidence": {
+          "audit_sha256": "078096a74db8cdd9f87f28fb73e17879d835df18fa1b442c13c489d968079fdc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f4901f60c5820b5372b25a2936637495c36ce454c5969073303dfce08eccd0ad"
+        },
+        "nonvacuity": "At k=3,n=6 all quantifier domains for vertices and classes are inhabited. The paper’s small-k results include a three-color witness for P₆. At k=28,n=56 the claimed palette fails.",
+        "preparer": "site-publication-0b90f0d0c59a64519ee94d6173027d04bff5237d",
+        "reviewer": "site-review-dIxQdNHAupQPfwaYCcoJCFHJ2Bdz3ySW9AQWZKAGe18",
+        "source_sha256": "8b9f5b805c1d24d462bf8f20d6758489fb1e875ccfebdf6d83e846bd64fa40a1",
+        "target_digest": "eb8dafe4ee3221304f6fd1039ae8d2ec582a91d34e98c4176de999ee3ef3f306"
+      },
       "source": {
         "authors": [
           "Boštjan Brešar",
@@ -36,7 +60,7 @@
         "revision": "0b90f0d0c59a64519ee94d6173027d04bff5237d",
         "sha256": "8b9f5b805c1d24d462bf8f20d6758489fb1e875ccfebdf6d83e846bd64fa40a1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eb8dafe4ee3221304f6fd1039ae8d2ec582a91d34e98c4176de999ee3ef3f306"
     }
   }
