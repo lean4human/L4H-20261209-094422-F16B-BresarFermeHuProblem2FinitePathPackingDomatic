@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-094422-F16B-BresarFermeHuProblem2FinitePathPackingDomatic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P_n$ be the path on $n$ vertices. A packing $k$-domatic colouring with palette $\\{1,\\ldots,t\\}$ is a map $f:V(P_n)\\to\\{1,\\ldots,t\\}$ such that distinct vertices of the same colour $j$ have distance greater than $j$. It must admit a partition $V(P_n)=A_1\\sqcup\\cdots\\sqcup A_k$ such that for every $i\\in\\{1,\\ldots,k\\}$ and every $x\\in V(P_n)$ there is an $a\\in A_i$ with $d_{P_n}(x,a)\\le f(a)$. Let $\\chi_{\\rho,k}(P_n)$ be the least such $t$, with value $\\infty$ if none exists.\n\nIs $\\chi_{\\rho,k}(P_n)\\le k+1$ for every integer $k\\ge 3$ and every integer $n\\ge 2k$?",
+          "title": "Brešar–Ferme–Hu Problem 2 on the packing k-domatic chromatic number of finite paths",
+          "value": "The proposed bound asks whether a palette of k + 1 suffices to partition a sufficiently long finite path into k broadcast-dominating parts while keeping equal colours far enough apart."
+        },
+        "zh": {
+          "statement": "设 $P_n$ 为有 $n$ 个顶点的路。使用色标 $\\{1,\\ldots,t\\}$ 的堆积 $k$-支配划分着色是映射 $f:V(P_n)\\to\\{1,\\ldots,t\\}$，其中任意两个同为颜色 $j$ 的不同顶点的距离都严格大于 $j$。还要求存在划分 $V(P_n)=A_1\\sqcup\\cdots\\sqcup A_k$，使得对每个 $i\\in\\{1,\\ldots,k\\}$ 和每个 $x\\in V(P_n)$，都有某个 $a\\in A_i$ 满足 $d_{P_n}(x,a)\\le f(a)$。记 $\\chi_{\\rho,k}(P_n)$ 为允许这种着色的最小 $t$。若不存在这样的 $t$，则取值 $\\infty$。\n\n是否对每个整数 $k\\ge 3$ 和每个整数 $n\\ge 2k$，都有 $\\chi_{\\rho,k}(P_n)\\le k+1$？",
+          "title": "Brešar、Ferme 与 Hu 关于有限路堆积 k-支配划分色数的问题 2",
+          "value": "原题考察仅用 k + 1 种颜色时，足够长的有限路能否划分为 k 个广播支配部分，同时满足同色顶点的间距要求。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Boštjan Brešar",
+          "Jasmina Ferme",
+          "Wenjie Hu"
+        ],
+        "locator": "§5, Problem 2, printed and PDF p. 21. Definition 1.1 and the packing specialization are in §1, p. 3. The finite path is specified in §3.1, p. 8.",
+        "path": "README.md",
+        "prior_credit": "Brešar, Ferme and Hu posed Problem 2 and proved the lower bound χρ,k(Pₙ) > k for n ≥ k ≥ 12 in Theorem 3.5. TrureTuring (The Omega Institute) subsequently refuted Problem 2 at k = 28 and n = 56 in D5.S3.Combinatorics.PackingDomatic.PackingDomaticPath.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "0b90f0d0c59a64519ee94d6173027d04bff5237d",
+        "sha256": "8b9f5b805c1d24d462bf8f20d6758489fb1e875ccfebdf6d83e846bd64fa40a1"
+      },
+      "state": "preparing",
+      "target_digest": "eb8dafe4ee3221304f6fd1039ae8d2ec582a91d34e98c4176de999ee3ef3f306"
+    }
+  }
 }
