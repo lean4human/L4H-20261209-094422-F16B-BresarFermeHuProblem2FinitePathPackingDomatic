@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The finite path has vertices $0,\\ldots,n-1$ in order and distance $d_{P_n}(x,a)=|x-a|$.",
+      "id": "finite-path",
+      "lean_fragment": "    (∀ u v : Fin n, u ≠ v → f u = f v → f u < Nat.dist u v) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A packing $k$-domatic colouring with palette $\\{1,\\ldots,t\\}$ is a map $f:V(P_n)\\to\\{1,\\ldots,t\\}$",
+      "id": "bounded-palette",
+      "lean_fragment": "def BresarFermeHuProblem2.IsPackingDomatic (n k t : ℕ) (f : Fin n → ℕ) : Prop :=\n  (∀ v, 1 ≤ f v ∧ f v ≤ t) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "distinct vertices of the same colour $j$ have distance greater than $j$",
+      "id": "strict-packing",
+      "lean_fragment": "    (∀ u v : Fin n, u ≠ v → f u = f v → f u < Nat.dist u v) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It must admit a partition $V(P_n)=A_1\\sqcup\\cdots\\sqcup A_k$ such that for every $i\\in\\{1,\\ldots,k\\}$ and every $x\\in V(P_n)$ there is an $a\\in A_i$ with $d_{P_n}(x,a)\\le f(a)$.",
+      "id": "common-broadcast-partition",
+      "lean_fragment": "    ∃ A : Fin n → Fin k, ∀ (i : Fin k) (x : Fin n),\n      ∃ a, A a = i ∧ Nat.dist x a ≤ f a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\chi_{\\rho,k}(P_n)\\le k+1$ for every integer $k\\ge 3$ and every integer $n\\ge 2k$?",
+      "id": "universal-upper-bound",
+      "lean_fragment": "  ∀ k n : ℕ, 3 ≤ k → 2 * k ≤ n →\n    ∃ f : Fin n → ℕ, BresarFermeHuProblem2.IsPackingDomatic n k (k + 1) f",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0b90f0d0c59a64519ee94d6173027d04bff5237d",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks for a single packing coloring and a partition into k broadcast-dominating parts using colors at most k+1 for each finite path in the stated range.",
+      "credit": "Boštjan Brešar, Jasmina Ferme and Wenjie Hu posed Problem 2 in §5 of arXiv:2610.03477v1 (2026) and established the separate lower bound in Theorem 3.5. TrureTuring at 837f9c718ae0607cf45876459311ba4677717d22 refutes Problem 2 at k=28 and n=56.",
+      "motivation": "The paper found that the packing k-domatic chromatic number on finite paths exceeds k for n≥k≥12. Problem 2 asks whether one additional available color suffices once the path has at least twice as many vertices as parts.",
+      "statement": "Let $P_n$ be the path on $n$ vertices. A packing $k$-domatic colouring with palette $\\{1,\\ldots,t\\}$ is a map $f:V(P_n)\\to\\{1,\\ldots,t\\}$ such that distinct vertices of the same colour $j$ have distance greater than $j$. It must admit a partition $V(P_n)=A_1\\sqcup\\cdots\\sqcup A_k$ such that for every $i\\in\\{1,\\ldots,k\\}$ and every $x\\in V(P_n)$ there is an $a\\in A_i$ with $d_{P_n}(x,a)\\le f(a)$. Let $\\chi_{\\rho,k}(P_n)$ be the least such $t$, with value $\\infty$ if none exists.\n\nIs $\\chi_{\\rho,k}(P_n)\\le k+1$ for every integer $k\\ge 3$ and every integer $n\\ge 2k$?",
+      "title": "Brešar–Ferme–Hu Problem 2 on the packing k-domatic chromatic number of finite paths"
+    },
+    "zh": {
+      "contribution": "目标逐对量化有限路的顶点数 n 和划分部分数 k，同时要求在至多 k+1 的色值范围内满足堆积条件，并使同一个划分的每一部分广播支配全路。",
+      "credit": "Boštjan Brešar、Jasmina Ferme 与 Wenjie Hu 在 2026 年的 arXiv:2610.03477v1 第 5 节提出问题 2，并在定理 3.5 给出下界。TrureTuring 在固定提交 837f9c718ae0607cf45876459311ba4677717d22 用 k=28、n=56 否证问题 2 的上界。",
+      "motivation": "论文证明当 n≥k≥12 时，有限路的堆积 k-支配划分色数严格大于 k。问题 2 追问路径至少有两倍于划分部分数的顶点时，增加一种可用颜色是否足够。",
+      "statement": "设 $P_n$ 为有 $n$ 个顶点的路。使用色标 $\\{1,\\ldots,t\\}$ 的堆积 $k$-支配划分着色是映射 $f:V(P_n)\\to\\{1,\\ldots,t\\}$，其中任意两个同为颜色 $j$ 的不同顶点的距离都严格大于 $j$。还要求存在划分 $V(P_n)=A_1\\sqcup\\cdots\\sqcup A_k$，使得对每个 $i\\in\\{1,\\ldots,k\\}$ 和每个 $x\\in V(P_n)$，都有某个 $a\\in A_i$ 满足 $d_{P_n}(x,a)\\le f(a)$。记 $\\chi_{\\rho,k}(P_n)$ 为允许这种着色的最小 $t$。若不存在这样的 $t$，则取值 $\\infty$。\n\n是否对每个整数 $k\\ge 3$ 和每个整数 $n\\ge 2k$，都有 $\\chi_{\\rho,k}(P_n)\\le k+1$？",
+      "title": "Brešar、Ferme 与 Hu 关于有限路堆积 k-支配划分色数的问题 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-094422-F16B-BresarFermeHuProblem2FinitePathPackingDomatic",
+  "review_scope": {
+    "boundary_cases": "The conditions include k=3 and n=2k. Each same-color separation test is strict and each broadcast distance test includes equality at the radius.",
+    "correspondence": {
+      "conclusion": "For every admissible pair there exists a packing k-domatic coloring of Pₙ with each color at most k+1, which is the positive statement χρ,k(Pₙ)≤k+1.",
+      "correspondence": "Reindex the path consecutively, encode the partition by a total class map, and apply palette monotonicity to replace the least-palette upper bound by a witness at palette k+1.",
+      "definitions": "Use the natural distance of indices on the finite path, positive colors from the allowed palette, strict separation of distinct equal-colored vertices, and one vertex partition whose fibers all dominate by closed broadcast radii.",
+      "hypotheses": "Take every integer k≥3 and n≥2k, including equality in either bound. These premises imply the positive class count and k≤n required by Definition 1.1.",
+      "reviewer": "site-review-dIxQdNHAupQPfwaYCcoJCFHJ2Bdz3ySW9AQWZKAGe18",
+      "scope": "The registered proposition is the finite-path upper bound in Problem 2. Theorem 3.5 gives a lower bound in its stated range, and the later TrureTuring declaration addresses the full Problem 2 by a counterexample.",
+      "source_statement": "Brešar, Ferme and Hu, Partitioning an S-packing coloring into broadcast dominating sets, arXiv:2610.03477v1, §5, Problem 2, printed and PDF p. 21. The underlying definitions are in §1, pp. 2–3 and the finite path is in §3.1, p. 8."
+    },
+    "dependencies": "The frozen Lean statement imports Mathlib.Data.Fin.Basic and Mathlib.Data.Nat.Dist. Its bodies use only bounded index types, natural distance and elementary logic.",
+    "domains": "Natural k and n cover all integer pairs satisfying the printed bounds. Fin n indexes the vertices, Fin k indexes the parts, and natural colors lie in the positive palette.",
+    "nonvacuity": "At k=3,n=6 all quantifier domains for vertices and classes are inhabited. The paper’s small-k results include a three-color witness for P₆. At k=28,n=56 the claimed palette fails.",
+    "preparer": "site-publication-0b90f0d0c59a64519ee94d6173027d04bff5237d",
+    "reviewer": "site-review-dIxQdNHAupQPfwaYCcoJCFHJ2Bdz3ySW9AQWZKAGe18",
+    "source_sha256": "8b9f5b805c1d24d462bf8f20d6758489fb1e875ccfebdf6d83e846bd64fa40a1",
+    "target_digest": "eb8dafe4ee3221304f6fd1039ae8d2ec582a91d34e98c4176de999ee3ef3f306"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Boštjan Brešar",
+      "Jasmina Ferme",
+      "Wenjie Hu"
+    ],
+    "locator": "§5, Problem 2, printed and PDF p. 21. Definition 1.1 and the packing specialization are in §1, p. 3. The finite path is specified in §3.1, p. 8.",
+    "path": "README.md",
+    "prior_credit": "Brešar, Ferme and Hu posed Problem 2 and proved the lower bound χρ,k(Pₙ) > k for n ≥ k ≥ 12 in Theorem 3.5. TrureTuring (The Omega Institute) subsequently refuted Problem 2 at k = 28 and n = 56 in D5.S3.Combinatorics.PackingDomatic.PackingDomaticPath.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "0b90f0d0c59a64519ee94d6173027d04bff5237d",
+    "sha256": "8b9f5b805c1d24d462bf8f20d6758489fb1e875ccfebdf6d83e846bd64fa40a1"
+  },
+  "source_digest": "8b9f5b805c1d24d462bf8f20d6758489fb1e875ccfebdf6d83e846bd64fa40a1",
+  "sources": {
+    "README.md": {
+      "sha256": "8b9f5b805c1d24d462bf8f20d6758489fb1e875ccfebdf6d83e846bd64fa40a1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fin.Basic\nimport Mathlib.Data.Nat.Dist\n\n/-- A packing `k`-domatic colouring of the `n`-vertex path with colours in `1, …, t`.\nThe class assignment `A` labels the parts of the broadcast-dominating partition. -/\ndef BresarFermeHuProblem2.IsPackingDomatic (n k t : ℕ) (f : Fin n → ℕ) : Prop :=\n  (∀ v, 1 ≤ f v ∧ f v ≤ t) ∧\n    (∀ u v : Fin n, u ≠ v → f u = f v → f u < Nat.dist u v) ∧\n    ∃ A : Fin n → Fin k, ∀ (i : Fin k) (x : Fin n),\n      ∃ a, A a = i ∧ Nat.dist x a ≤ f a\n\n/-- Brešar, Ferme and Hu, arXiv:2610.03477v1, §5, Problem 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k n : ℕ, 3 ≤ k → 2 * k ≤ n →\n    ∃ f : Fin n → ℕ, BresarFermeHuProblem2.IsPackingDomatic n k (k + 1) f\n",
+    "state": "preparing",
+    "target_digest": "eb8dafe4ee3221304f6fd1039ae8d2ec582a91d34e98c4176de999ee3ef3f306"
+  },
+  "target_id": "proposition"
+}
