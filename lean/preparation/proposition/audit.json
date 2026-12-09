@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin n includes both endpoints, whose distance is n−1. A vertex has distance zero from itself.",
+      "clause": "finite-path",
+      "conclusion": "The linear indexing preserves the distances tested by the strict packing inequality and the closed broadcast inequality.",
+      "definitions": "Relabel the consecutive vertices u₁ through uₙ by 0 through n−1. Their path distance equals Nat.dist of the corresponding natural indices.",
+      "dependencies": "Mathlib.Data.Fin.Basic provides bounded indices and their natural values. Mathlib.Data.Nat.Dist provides absolute natural distance.",
+      "hypotheses": "The hypotheses k≥3 and n≥2k give n≥6, so the source path specified in §3.1 exists and has both endpoints.",
+      "nonvacuity": "At the least allowed pair k=3, n=6 the index type has six vertices and the two endpoints have distance five.",
+      "quantifiers": "Both vertex variables range over every index below n. In the domination clause x and a use the same finite index domain.",
+      "scope_and_credit": "The path model is the finite Pₙ of Brešar, Ferme and Hu, §3.1, p. 8. The two-way infinite path is used in §3.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Colors 1 and t are permitted by inclusive inequalities. At a populated path, the bounds exclude palette t=0.",
+      "clause": "bounded-palette",
+      "conclusion": "A witness with a smaller allowed palette also witnesses the larger palette because its pointwise upper bounds are weaker there.",
+      "definitions": "The inequalities express f v in the palette {1,…,t}. Its image can be any subset of that palette.",
+      "dependencies": "The palette is represented by natural inequalities. The same natural value f v serves as both the color and a broadcast radius.",
+      "hypotheses": "The first conjunct supplies positivity at every vertex, including each witness used for restricted broadcast domination.",
+      "nonvacuity": "At k=3 the bound uses {1,2,3,4}. The paper gives a packing 3-domatic coloring of P₆ using only three colors.",
+      "quantifiers": "One map f is chosen for each admissible (k,n). Every vertex v must satisfy both bounds on f v.",
+      "scope_and_credit": "The paper uses colors in [t] in Definition 1.1, p. 3. The frozen README explicitly permits unused colors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At distance j the same color j is forbidden. At distance j+1 the pair satisfies the packing constraint.",
+      "clause": "strict-packing",
+      "conclusion": "The inequality f u < Nat.dist u v is exactly d(u,v)>j, with strict comparison at distance j.",
+      "definitions": "For S=(1,2,3,…), the separation radius for a shared color j is j. Lean substitutes the common value f u.",
+      "dependencies": "The comparison uses natural colors and natural path distance. Symmetry of distance makes the ordered pair presentation equivalent.",
+      "hypotheses": "Distinctness and identical assigned color are the two antecedents, matching the packing condition on p. 3.",
+      "nonvacuity": "The rule forbids adjacent equal colors on every in-scope path because positive colors have value at least one.",
+      "quantifiers": "For every pair of vertices u,v the condition applies if they are distinct and receive the same color.",
+      "scope_and_credit": "This is the original paper’s S-packing rule specialized to S=(1,2,3,…) as described in §1, p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distance equal to f a is included and a=x is allowed. A single x gives a member of each fiber, so all parts are nonempty.",
+      "clause": "common-broadcast-partition",
+      "conclusion": "Each fiber dominates the whole path using the closed radius f a of its own broadcaster a. The target tests the vertex x against every fiber.",
+      "definitions": "The fibers of A form disjoint parts covering all vertices. Conversely a labeled partition determines the unique class index of each vertex.",
+      "dependencies": "The representation uses Fin k to label the parts and Nat.dist on natural vertex indices to compare against f a.",
+      "hypotheses": "Every f a is positive by the palette conjunct, as required by the definition of broadcast domination on p. 2.",
+      "nonvacuity": "The endpoint x=0 exists for every admitted n. Its covering requirement forces a broadcaster in every class.",
+      "quantifiers": "Choose one class map A after f and before all pairs of a class index i and vertex x. The broadcaster a can depend on both.",
+      "scope_and_credit": "Pages 2–3 define a k-dominating broadcast by a common vertex partition of the fixed coloring. Packing is imposed separately on the color classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both k=3 and n=2k are admitted. If no coloring works at any finite palette, the least-size convention gives infinity and the asserted bound fails.",
+      "clause": "universal-upper-bound",
+      "conclusion": "The target asserts the positive side of the yes-or-no question. The existence of the packing coloring and a common broadcast partition gives the printed upper bound.",
+      "definitions": "Definition 1.1 takes the least allowed palette size, with infinity for an empty set of sizes. Palette monotonicity equates the bound with existence at t=k+1.",
+      "dependencies": "Only natural arithmetic and the preceding coloring predicate enter the statement. The separate disproof imports the pinned TrureTuring result.",
+      "hypotheses": "Lean uses the inclusive numerical bounds k≥3 and n≥2k. They imply the background assumption 1≤k≤n from Definition 1.1.",
+      "nonvacuity": "The pair k=28,n=56 satisfies the premises. The fixed TrureTuring counting lemma excludes t=29 there.",
+      "quantifiers": "The quantifiers range over all pairs of integers meeting k≥3 and n≥2k. Both entries are then natural numbers.",
+      "scope_and_credit": "Brešar, Ferme and Hu posed Problem 2 in §5, p. 21. Their Theorem 3.5 is a lower bound of k+1 in its range. TrureTuring supplies the counterexample to the upper bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f4901f60c5820b5372b25a2936637495c36ce454c5969073303dfce08eccd0ad",
+  "repository": "lean4human/L4H-20261209-094422-F16B-BresarFermeHuProblem2FinitePathPackingDomatic",
+  "reviewer_operation": "site-review-dIxQdNHAupQPfwaYCcoJCFHJ2Bdz3ySW9AQWZKAGe18",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen source reproduces the exact yes-or-no scope of Problem 2 in arXiv:2610.03477v1, §5, p. 21. The path indexing agrees with §3.1, p. 8, and preserves graph distance. The range and strict separation of the coloring and the one common broadcast partition reproduce §1, pp. 2–3 with S=(1,2,3,…). For each admissible pair, the partition fibers are all inhabited because the path has a vertex to dominate. Conversely any such labeled partition yields a class map. By Definition 1.1 and upward closure of allowable palettes, the printed chromatic upper bound is equivalent to the frozen existential statement at k+1. The paper’s Theorem 3.5 gives its own lower bound and the later fixed TrureTuring result negates this exact proposition.",
+  "source_digest": "8b9f5b805c1d24d462bf8f20d6758489fb1e875ccfebdf6d83e846bd64fa40a1",
+  "target_id": "proposition"
+}
